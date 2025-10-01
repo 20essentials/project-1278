@@ -1,0 +1,44 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const arrayOfImages = Array.from({ length: 112 }, (_, i) =>
+  baseUrl(`/assets/wallpaper-${i + 1}.jpg`)
+).toSorted(() => Math.random() - 0.5)
+
+const randomHeight = ({ min, max }: { min: number; max: number }) =>
+  ~~(Math.random() * (max - min) + min);
+---
+
+<section class='container-imgs'>
+  {
+    arrayOfImages.map(src => (
+      <aside
+        class='am-box'
+        style={`--h: ${randomHeight({ min: 20, max: 80 })}vmin`}
+      >
+        <img src={src} alt='img' class='am-img' />
+      </aside>
+    ))
+  }
+</section>
+
+<style>
+  .container-imgs {
+    padding: 1vmax;
+    columns: 4;
+    column-gap: 1vmax;
+
+    .am-box {
+      width: 100%;
+      height: 100%;
+      margin-bottom: 1vmax;
+      break-inside: avoid;
+
+      img {
+        width: 100%;
+        height: var(--h);
+        object-fit: cover;
+      }
+    }
+  }
+</style>
